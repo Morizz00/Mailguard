@@ -49,21 +49,17 @@ func serveStaticOrIndex(distDir string) http.Handler {
 
 		filePath := filepath.Join(distDir, cleanPath)
 
-		// Check if file exists
+	
 		if _, err := os.Stat(filePath); err == nil {
-			// File exists, serve it
+		
 			http.FileServer(http.Dir(distDir)).ServeHTTP(w, r)
 			return
 		}
-
-		// File doesn't exist - check if it's a request for a route (not a static file)
-		// If path doesn't have an extension or starts with /, assume SPA route
 		if !strings.Contains(cleanPath, ".") || cleanPath == "/" {
-			// Serve index.html for SPA routing
+
 			indexPath := filepath.Join(distDir, "index.html")
 			info, err := os.Stat(indexPath)
 			if err == nil {
-				// Read and serve index.html
 				file, err := os.Open(indexPath)
 				if err == nil {
 					defer file.Close()
